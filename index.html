@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIMI Marketplace Manager</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  color: #243247;
+  padding: 20px;
+}
+.painel {
+  background: white;
+  padding: 30px;
+  max-width: 650px;
+  margin: auto;
+  border-radius: 12px;
+}
+label {
+  display: block;
+  margin-top: 15px;
+}
+input {
+  padding: 10px;
+  width: 90%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+button {
+  background: #174c80;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.resultado {
+  background: #edf2f7;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<div class="painel">
+<h1>DIMI Marketplace Manager</h1>
+<h3>Empório das Embalagens</h3>
+<p>Sistema de gestão de preços, custos e rentabilidade em marketplaces.</p>
+<p><strong>Ambiente demonstrativo com dados fictícios.</strong></p>
+<hr>
+
+<label>Preço de venda (R$)</label>
+<input id="preco" type="number" value="100">
+
+<label>Custo do produto e embalagem (R$)</label>
+<input id="custo" type="number" value="45">
+
+<label>Taxas do marketplace (%)</label>
+<input id="taxa" type="number" value="16">
+
+<label>Impostos (%)</label>
+<input id="imposto" type="number" value="10">
+
+<label>Publicidade por venda (R$)</label>
+<input id="ads" type="number" value="5">
+
+<button onclick="calcular()">Calcular rentabilidade</button>
+
+<div class="resultado">
+<h2 id="lucro"></h2>
+<p id="margem"></p>
+</div>
+
+<p>Demonstração de uso interno. Nenhum dado real ou credencial de API é utilizado.</p>
+</div>
+
+<script>
+function calcular() {
+  const valor = id => Number(document.getElementById(id).value);
+  const p = valor('preco');
+  const c = valor('custo');
+  const t = valor('taxa');
+  const i = valor('imposto');
+  const a = valor('ads');
+
+  if (p <= 0 || [c,t,i,a].some(v => v < 0)) {
+    alert('Confira os valores informados.');
+    return;
+  }
+
+  const lucro = p - c - p*t/100 - p*i/100 - a;
+  const moeda = lucro.toLocaleString('pt-BR', {
+    style: 'currency', currency: 'BRL'
+  });
+
+  document.getElementById('lucro').innerText =
+    'Lucro estimado: ' + moeda;
+  document.getElementById('margem').innerText =
+    'Margem: ' + (lucro/p*100).toFixed(2) + '%';
+}
+calcular();
+</script>
+</body>
+</html>
